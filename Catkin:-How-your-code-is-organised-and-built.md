@@ -1,6 +1,16 @@
-Since ROS uses C++ as well as its own custom built *.msg and *.srv files, these files need to be built before running and therefore need to be organised a particular way (NOTE: of course the python files do not need to be built, however they still need to follow some rules of organising so that they can be found and run by *roslaunch* or a launch file).
 
-The build tool used is catkin, which is called from within a catkin workspace. A catkin workspace is simply a directory with a CMakeLists.txt file and its subfolders ordered in a particular way. 
+ROS uses a build tool called catkin to organize its files, dependencies and compile C++ code as well as some other formats.
+
+Using catkin, requires you to organize your files in a particular way, otherwise your code will not compile. We will discuss this file structure shortly.
+
+In this tutorial we will use _catkin tools_ to more easily use catkin. It can be installed using:
+```sh
+sudo apt-get install python-catkin-tools
+```
+or with pip using:
+```sh
+pip install catkin_tools
+```
 
 The general layout of a catkin workspace is:
     
