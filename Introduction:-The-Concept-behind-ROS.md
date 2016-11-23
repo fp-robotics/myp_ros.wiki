@@ -22,14 +22,14 @@ The same benefit applies to using ROS. If you are bored with your drone hovering
 Whilst it may cause some extra hassle for first-time ROS users, you can now easily switch between or combine your hover and circle code without interfering with one another. If you go away on holidays and let your friend install new propellers with entirely new controller software, you know they had to write it in the same format, and so when you return you can immediately continue using your past hover and circle code as well as perhaps a new piece of software you write on your yacht in the Bahamas.
 
 # Benefits
-## Collaboration
+### Collaboration
 As detailed above using ROS promotes good, similarly styled, modular code that makes working in teams and experimenting much easier and efficient.
 
-## Multiple Machines
+### Multiple Machines
 Not only within your robot do the communication benefits apply but with every machine setup on the same network, meaning robots can talk to each other smoothly and you can talk to any ROS robot without having any access to its code.
 
-## Information and Debugging
+### Information and Debugging
 Since all the information is being passed between code in a define way, you have real-time access to it as well, meaning you can very easily get information on every aspect of your robot at the moment it is happening. ROS also has a logging system meaning you can know what went wrong where and when regardless of the language it was in. You essentially have access to the coaches commentary at game time as well as all the medical staff!
 
-## Open Source
+### Open Source
 Ros has a widely ranged database of tools and functions contributed to by the open source community which can be used by any ROS user. There is no need to re-write code specific to your robot if it is already out there and working in ROS, saving you lots of time and effort. 
