@@ -7,10 +7,12 @@ In more simple terms, ROS is a system which runs code in a specific way designed
 # A Simple Example
 Let us continue with the sporting analogy, where on one side we have a football team and coach, and on the other side we have a drone with some code and ROS.
 
+### Interaction Between Parts of Code
 The striker knows how to shoot and the midfielder how to pass, but the coach makes sure these players interact with each other so that they work together best. The midfielder could obviously simply try and get the ball to the striker every time but without defined tactics enforced by a coach, this will not be robust to different defences.
 
 In the same way the drone's motor controller software (striker) knows how to generate output from the propeller motors and the hover software (midfielder) knows how to generate propeller commands to keep the drone stable. ROS (coach) makes the hover software send propeller commands in a certain way and makes the motor controller software receive propeller commands in a certain way. One could simply write this all in one block of code and be done with it, but just say your motor controller requires C++ and to run at a particular rate whereas your hover software uses a Python module and can only run at a slower rate. With ROS these things are handled by having the code bound to a shared form of communication which is designed to deal with these types of issues.
 
+### Expanding Modularity
 The coach also enforces a game plan i.e a set of rules or convention every player on the team must abide by so that if a new player enters the team, they can (and must) quickly adapt to the same style without having to change much else within the rest of the team.
 
 The same benefit applies to using ROS. If you are bored with your drone hovering in the same spot forever, and want to write some software which can also fly the drone in a circle, you go ahead and write some code to produce the appropriate propeller commands. If you writing the software for a ROS system, you will know that the code will have to send its commands in a particular way, you will also know it will have to follow some rules ROS enforces for where the files are located and how they are built.
