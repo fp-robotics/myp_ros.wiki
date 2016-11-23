@@ -8,7 +8,7 @@ In more simple terms, ROS is a system which runs code in a specific way designed
 Let us continue with the sporting analogy, where on one side we have a football team and coach, and on the other side we have a drone with some code and ROS.
 
 ### Interaction Between Parts of Code
-The striker knows how to shoot and the midfielder how to pass, but the coach makes sure these players interact with each other so that they work together best. The midfielder could obviously simply try and get the ball to the striker every time but without defined tactics enforced by a coach, this will not be robust to different defences.
+The striker knows how to shoot and the midfielder how to pass, but the coach makes sure these players interact with each other so that they work together best. The midfielder could obviously simply kick to where he thinks the striker should be every time, but without defined tactics enforced by a coach, this will not be robust to different defenses.
 
 In the same way the drone's motor controller software (striker) knows how to generate output from the propeller motors and the hover software (midfielder) knows how to generate propeller commands to keep the drone stable. ROS (coach) makes the hover software send propeller commands in a certain way and makes the motor controller software receive propeller commands in a certain way.
 
@@ -20,6 +20,9 @@ The coach also enforces a game plan i.e a set of rules or convention every playe
 The same benefit applies to using ROS. If you are bored with your drone hovering in the same spot forever, and want to write some software which can also fly the drone in a circle, you go ahead and write some code to produce the appropriate propeller commands. If you writing the software for a ROS system, you will know that the code will have to send its commands in a particular way, you will also know it will have to follow some rules ROS enforces for where the files are located and how they are built.
 
 Whilst it may cause some extra hassle for first-time ROS users, you can now easily switch between or combine your hover and circle code without interfering with one another. If you go away on holidays and let your friend install new propellers with entirely new controller software, you know they had to write it in the same format, and so when you return you can immediately continue using your past hover and circle code as well as perhaps a new piece of software you write on your yacht in the Bahamas.
+
+### ROS is not your mother
+At the end of the day, ROS can't make you use this nice game plan it has for you. If you want to write everything in a single block of code and run it with ROS it will work as if you were just running the native C++/Python file. This means there is some onus on developers to comply with convention, however you also then have the freedom to do un-ROS-like things when it suits you (maybe your shot from halfway will go in).
 
 # Benefits
 ### Collaboration
