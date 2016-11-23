@@ -8,8 +8,8 @@
 ## New To ROS?
 If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob is a great tool to start learning ROS and these beginner tutorials will get you underway in no time:
 
-0. Installation: Getting ROS on your machine
-1. Introduction: The Concept behind ROS
+0. [Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
+1. [Introduction: The Concept behind ROS](https://github.com/fp-robotics/myp_ros/wiki/Introduction:-The-Concept-behind-ROS)
 2. Catkin: How your code is organised and built
 3. Nodes: How your code is run
 4. Messages and Topics: How your code communicates
