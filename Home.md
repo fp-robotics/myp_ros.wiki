@@ -21,7 +21,7 @@ If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob i
 Setting up your machine to communicate with your PRob over ROS is a quick and easy process. If you have not installed ROS or set up a catkin workspace please see the Installation and Catkin beginner tutorials above.
 
 To install the myp_ros package simply run:
-```sh
+```
 cd ~/catkin_ws/src
 git clone https://github.com/fp-robotics/myp_ros.git
 cd ..
