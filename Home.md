@@ -1,11 +1,11 @@
 # Welcome to the MyP ROS Wiki!
 # Contents
-* [New To ROS?](#new)
+* [New to ROS?](#new)
 * [Installing myp_ros](#install)
 * [Using myp_ros](#using)
 
 <a name="new"></a>
-## New To ROS?
+## New to ROS?
 If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob is a great tool to start learning ROS and these beginner tutorials will get you underway in no time:
 
 0. [Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
