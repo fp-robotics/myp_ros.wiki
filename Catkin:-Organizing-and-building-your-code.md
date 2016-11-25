@@ -44,7 +44,7 @@ To clean your workspace, simply run `catkin clean` from anywhere within the work
 ### Sourcing your workspace
 As mentioned, the _setup.bash_ script adds your code to the relevant paths. Therefore in order for your code to become available you must source this script with `source ~/catkin_ws/devel/setup.bash` in every terminal which you would like to use it. It is probably a good idea to make your workspace available in every terminal, to do this we edit the _.bashrc_ file in your home directory:
 ```
-export "source ~/catkin_ws/devel/setup.bash" > ~/.bashrc
+echo "source ~/catkin_ws/devel/setup.bash" > ~/.bashrc
 ```
 Now every time you open a terminal, everything you last built in your workspace will be available. In the next tutorial, we will write some code that we will built, so before we do so let us lastly learn where we put this.
 
