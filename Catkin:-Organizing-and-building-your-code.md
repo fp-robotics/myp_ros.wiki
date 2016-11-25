@@ -23,7 +23,7 @@ cd ~/catkin_ws/src
 catkin_init_workspace
 ```
 
-You now have a catkin workspace.
+You now have a catkin workspace. It is empty, we will discuss where to put your code shortly, however let us first learn how to build your workspace and make it available to ROS.
 
 ### Building your workspace
 Whenever you want to build your code, you simply need to run the command `catkin build` from within any directory in that workspace. Catkin will then automatically generate some directories and place your compiled code in them. It also generates a setup.bash script so that your code gets added to the relevant paths.
@@ -34,13 +34,45 @@ cd ~/catkin_ws
 catkin build
 ```
 
-You will notice that three directories have been generated: _build_, _devel_, and _log_. You do not need to worry about the exact contents of these directories. Just know that your compile code is here, _log_ holds the log of the most recent build and _devel_ is where your _setup.bash_ script is stored.
+You will notice that three directories have been generated: _build_, _devel_, and _log_. You do not need to worry about the exact contents of these directories. Just know that _log_ holds the log of the most recent build and _devel_ is where your compiled code and _setup.bash_ script is stored.
+
+### Cleaning your workspace
+In some cases, you may want re-build your workspace from scratch. One possible reason, is to test whether your workspace would build on another person's computer for the first time, to make sure you have not forgotten to specify a dependency.
+
+To clean your workspace, simply run `catkin clean` from anywhere within the workspace and catkin will ask you if you would like to remove the _build_, _devel_ and _log_ directories. Answering yes will leave you with a clean slate ready to build again.
 
 ### Sourcing your workspace
+As mentioned, the _setup.bash_ script adds your code to the relevant paths. Therefore in order for your code to become available you must source this script with `source ~/catkin_ws/devel/setup.bash` in every terminal which you would like to use it. It is probably a good idea to make your workspace available in every terminal, to do this we edit the _.bashrc_ file in your home directory:
+```
+export "source ~/catkin_ws/devel/setup.bash" > ~/.bashrc
+```
+Now every time you open a terminal, everything you last built in your workspace will be available. In the next tutorial, we will write some code that we will built, so before we do so let us lastly learn where we put this.
 
+# Packages
+Your source code within your catkin must be organized into _packages_. A package is a collection of software which shares similar functionality and relevance. It is good practice to split your software into packages where you see parts of it that is not specific to the rest.
+
+For example, you may choose to put all your software for a drone into a single package, but if you then write some further software which controls a mountable camera, it is probably best to place the camera software in a separate package. This means you will be forced to write your camera software more generally, and so if you later build a land rover which also mounts a camera, you can easily reuse the camera package.
+
+Whilst you have not created any packages yet, when you installed ROS, all the libraries you will be using in either C++ or Python are installed as catkin packages and automatically made available by the `source` command you added to your _.bashrc_ after installing.
+
+### Creating a package
+To create a package, you use the `catkin_create_pkg` command inside the _src_ directory of a catkin workspace. A general example of this command is:
+```
+catkin_create_pkg <package_name> <dependencies>
+```
+Where `<package_name>` is any name you choose and `<dependencies>` are the other packages your package depends on. If you forget dependencies, or later develop new ones, do not worry, you can easily add them at any time later.
+
+Let us create our first package now. We will choose _my_first_package_ as the name and the dependencies will be _roscpp_, _rospy_ and *std_msgs*. The first two are the ROS libraries in C++ and Python respectively, whilst *std_msgs* is a pre-installed package which contains some simple ROS Messages. You will learn about ROS Messages a bit later, for now, create the package with:
+```
+cd ~/catkin_ws/src
+catkin_create_pkg my_first_package roscpp rospy std_msgs
+```
+You can build this package with `catkin build`.
+
+### Stacks
+Packages do not need to be placed directly in the _src_ directory, as long as they are somewhere within the _src_ directory. This means you can bring another level of organization to your software using _stacks_. A stack is simply the name of a group of related packages. Just say you develop a filming system with your drone and land rover, you can organize your drone, land rover and camera packages into a stack to easily deploy and maintain dependencies.
 
 The general layout of a catkin workspace is:
-    
     
     - /catkin_ws (main directory, can have any name, ends in _ws by convention)
         - CMakeLists.txt (autogenerated by running catkin_init_workspace in /catkin_ws/src
@@ -57,5 +89,8 @@ The general layout of a catkin workspace is:
                 - CMakeLists.txt (autogenerated by catkin_create_pkg call and edited to control building)
                 - package.xml (autogenerated by catkin_create_pkg call end edited to control building)
             - /package2 etc..
+            - /stack1
+                - package3 etc...
+                - package4 etc...
 
 It may seem complicated at first but catkin allows for easy compilation, dependency handling and selective building. You can move packages in and out of your catkin workspace and when done properly it enforces code to be written as modular and reusable as possible. The ROS wiki has a good tutorial starting here: http://wiki.ros.org/catkin/Tutorials/create_a_workspace.
