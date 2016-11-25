@@ -9,12 +9,12 @@
 If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob is a great tool to start learning ROS and these beginner tutorials will get you underway in no time:
 
 0. [Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
-1. [Introduction: The Concept behind ROS](https://github.com/fp-robotics/myp_ros/wiki/Introduction:-The-Concept-behind-ROS)
-2. Catkin: How your code is organised and built
-3. Nodes: How your code is run
-4. Messages and Topics: How your code communicates
-5. Services: How your code calls functions
-6. Actions: How your code performs a task over time
+1. [Introduction: The concept behind ROS](https://github.com/fp-robotics/myp_ros/wiki/Introduction:-The-Concept-behind-ROS)
+2. Catkin: Organizing and building your code
+3. Nodes: Running your code
+4. Messages and Topics: Communicating between nodes
+5. Services: Calling functions between nodes
+6. Actions: Performing tasks over time
 
 <a name="install"></a>
 ## Installing myp_ros
@@ -36,7 +36,7 @@ If your catkin workspace is a different directory, replace `~/catkin_ws/src` wit
 Once you are familiar with ROS and setup to go, these intermediate tutorials will take you through the various ways you can use your PRob with ROS as well as how to contribute the new exciting things you develop to the online community:
 
 1. Connecting and Calibrating: Starting your session with PRob over ROS
-2. Messages: Receiving information from PRob
+2. Topics: Receiving information from PRob
 3. Services: Giving simple commands to the PRob
 4. Actions: Giving advanced commands to the PRob
 5. Plotting: Using rqt_plot to plot information in real-time
