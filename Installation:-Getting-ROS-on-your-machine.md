@@ -7,6 +7,6 @@
 
 <a name="ubuntu"></a>
 # Ubuntu
-## Xenial and Trusty
+## Xenial and Wily
 
 ## Trusty and Saucy
