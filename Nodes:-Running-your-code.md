@@ -154,3 +154,30 @@ Here, the node is initialized. It looks for a ROS Master process and lets it kno
 To apply these changes to the executable, rebuild your code now.
 
 ##### Python
+To make our Python program run as a node, we add two very similar lines:
+```python
+#!/usr/bin/env python
+
+import rospy
+
+# Initialize the node
+rospy.init_node('subtractor')
+
+# Initialize the variables
+c = 3
+d = 2
+
+# Compute subtraction
+result = c - d
+
+# Print result
+print(str(c) + ' - ' + str(d) + ' = ' + str(result))
+```
+Just as above `import rospy` is simply to import the standard ROS Python module.
+
+Again, the importance is in the second addition:
+```python
+rospy.init_node('subtractor')
+```
+Once again, we look for a ROS Master and let it know of our name.
+
