@@ -62,10 +62,10 @@ catkin_create_pkg <package_name> <dependencies>
 ```
 Where `<package_name>` is any name you choose and `<dependencies>` are the other packages your package depends on. If you forget dependencies, or later develop new ones, do not worry, you can easily add them at any time later.
 
-Let us create our first package now. We will choose _my_first_package_ as the name and the dependencies will be _roscpp_, _rospy_ and *std_msgs*. The first two are the ROS libraries in C++ and Python respectively, whilst *std_msgs* is a pre-installed package which contains some simple ROS Messages. You will learn about ROS Messages a bit later, for now, create the package with:
+Let us create our first package now. We will choose _myp_ros_tutorial_ as the name and the dependencies will be _roscpp_, _rospy_ and *std_msgs*. The first two are the ROS libraries in C++ and Python respectively, whilst *std_msgs* is a pre-installed package which contains some simple ROS Messages. You will learn about ROS Messages a bit later, for now, create the package with:
 ```
 cd ~/catkin_ws/src
-catkin_create_pkg my_first_package roscpp rospy std_msgs
+catkin_create_pkg myp_ros_tutorial roscpp rospy std_msgs
 ```
 You can build this package with `catkin build`.
 
