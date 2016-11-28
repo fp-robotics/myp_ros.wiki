@@ -1,7 +1,8 @@
 We will now learn how to run your C++ or Python code under ROS by using _nodes_.
 
 # Running Code Through ROS
-### C++
+### Storing and Compiling
+##### C++
 Let's say that you have a simple C++ program that adds two integers and prints the result:
 ```cpp
 #include <stdio.h>
@@ -26,7 +27,6 @@ int main()
 
 As a very first step, all we will do is learn how to compile this code with catkin and run it using ROS.
 
-### Storing and Compiling
 To start with, let's put this code somewhere. If you have followed the previous tutorial and created a *myp_ros_tutorial* package, there should already be an automatically generated directory names _src_ inside *myp_ros_tutorial* directory. This is where we place all the source code for C++ executables. Go ahead and copy the above code snippet into a file named _adder.cpp_ inside *~/catkin_ws/src/myp_ros_tutorial/src*.
 
 Now to tell catkin we would like it to compile this code with each call of *catkin build*. Find the automatically generated *CMakeLists.txt* file inside the *myp_ros_tutroial* package directory. About three quarters down the file you should see some commented out lines of code which provide a template for adding C++ executables:
@@ -65,11 +65,11 @@ cd ~/catkin_ws
 catkin build
 source devel/setup.bash
 ```
-Notice the `source devel/setup.bash` at the end. Remember from the previous chapter that we added such a line to our *.bashrc* so that we would always have our executable code available, this is only called when a new shell is opened. Since we have just performed a new build, to make sure everything is made available in our current shell, we manually source the *setup.bash*.
+Notice the `source devel/setup.bash` at the end. Remember from the previous chapter that we added such a line to our *.bashrc* so that we would always have our executable code available to ROS. The *.bashrc* is only called when a new shell is opened. Since we have just performed a new build, to make sure everything is made available in our current shell, we manually source the *setup.bash*.
 
 Sourcing the *setup.bash* will be important shortly, when we run the code, however before we do, let's also get a python script in our workspace.
 
-### Python
+##### Python
 Python does not require compilation however you should still organize your code appropriately. It is standard ROS practice to place Python files in a directory inside the package named _scripts_. Some ROS users choose to distinguish between Python which are intended to be run as executables by having a seperate _nodes_ directory, however for this tutorial we will simply place all our Python code in the _scripts_ folder.
 
 Create the _scripts_ directory under ~/catkin_ws/src/myp_ros_tutorials/scripts and place inside the following code into a file named *subtracter.py*:
@@ -82,5 +82,30 @@ d = 2
 
 result = c - d
 
-print(str(c) + ' - ' + str(d) ' = ' str(result))
+print(str(c) + ' - ' + str(d) + ' = ' + str(result))
+```
+Make sure to also make the script executable using the following command:
+```sh
+roscd myp_ros_tutorial/scripts
+chmod +x subtractor.py
+```
+### Running
+With your C++ code compiled and your Python script executable, you would normally your code by typing in the path to that file. The Python file is simply in the *scripts* directory and catkin places your C++ executable in `~/catkin_ws/devel/lib/myp_ros_tutorial`. To run each you would run each of the following:
+```sh
+~/catkin_ws/devel/lib/myp_ros_tutorial/adder
+```
+```sh
+~/catkin_ws/src/myp_ros_tutorial/scripts/subtractor.py
+```
+
+To do this more easily however we will use ROS's command line tool *rosrun*. The syntax is:
+```sh
+rosrun <package_name> <executable>
+```
+Just like *roscd*, *rosrun* supports tab completion. Try running both the commands below using tab completion to more easily locate the files:
+```sh
+rosrun myp_ros_tutorial adder
+```
+```sh
+rosrun myp_ros_tutorial subtractor
 ```
