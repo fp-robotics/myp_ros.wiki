@@ -1,6 +1,7 @@
 We will now learn how to run your C++ or Python code under ROS by using _nodes_.
 
-# C++
+# Running Code Through ROS
+### C++
 Let's say that you have a simple C++ program that adds two integers and prints the result:
 ```cpp
 #include <stdio.h>
@@ -58,3 +59,15 @@ target_link_libraries(adder
   ${catkin_LIBRARIES}
 )
 ```
+Now your *adder.cpp* will be compiled at the next call of `catkin build` from within the workspace. Let's do that now:
+```sh
+cd ~/catkin_ws
+catkin build
+source devel/setup.bash
+```
+Notice the `source devel/setup.bash` at the end. Remember from the previous chapter that we added such a line to our *.bashrc* so that we would always have our executable code available, this is only called when a new shell is opened. Since we have just performed a new build, to make sure everything is made available in our current shell, we manually source the *setup.bash*.
+
+Sourcing the *setup.bash* will be important shortly, when we run the code, however before we do, let's also get a python script in our workspace.
+
+### Python
+Python does not require compilation in order to execute the code however it is still a good idea to organize 
