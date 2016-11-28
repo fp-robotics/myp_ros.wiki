@@ -1,24 +1,24 @@
 We will now learn how to run your C++ or Python code under ROS by using _nodes_.
 
 # C++
-Let's say that you have a simple C++ program that adds to integers and prints the result:
+Let's say that you have a simple C++ program that adds two integers and prints the result:
 ```cpp
 #include <stdio.h>
 
 // Main loop
 int main()
 {
-	// Declare variables
+  // Declare variables
   int a, b, sum;
 
-	// Load in values
+  // Load in values
   a = 1;
   b = 2;
 
-	// Compute sum
+  // Compute sum
   sum = a + b;
 
-	// Print result
+  // Print result
   printf("%d + %d = %d\n", a, b, sum);
 }
 ```
