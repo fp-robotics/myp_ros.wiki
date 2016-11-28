@@ -75,5 +75,12 @@ Python does not require compilation however you should still organize your code 
 Create the _scripts_ directory under ~/catkin_ws/src/myp_ros_tutorials/scripts and place inside the following code into a file named *subtracter.py*:
 
 ```python
+#!/usr/bin/env python
 
+c = 3
+d = 2
+
+result = c - d
+
+print(str(c) + ' - ' + str(d) ' = ' str(result))
 ```
