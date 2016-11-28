@@ -42,7 +42,7 @@ In some cases, you may want re-build your workspace from scratch. One possible r
 To clean your workspace, simply run `catkin clean` from anywhere within the workspace and catkin will ask you if you would like to remove the _build_, _devel_ and _log_ directories. Answering yes will leave you with a clean slate ready to build again.
 
 ### Sourcing your workspace
-As mentioned, the _setup.bash_ script adds your code to the relevant paths. Therefore in order for your code to become available you must source this script with `source ~/catkin_ws/devel/setup.bash` in every terminal which you would like to use it. It is probably a good idea to make your workspace available in every terminal, to do this we edit the _.bashrc_ file in your home directory:
+As mentioned, the _setup.bash_ script adds the relevant executables to the relevant paths. Therefore in order for your executable code to become available you must source this script with `source ~/catkin_ws/devel/setup.bash` in every terminal which you would like to use it. It is probably a good idea to make your workspace available in every terminal, to do this we edit the _.bashrc_ file in your home directory:
 ```
 echo "source ~/catkin_ws/devel/setup.bash" > ~/.bashrc
 ```
