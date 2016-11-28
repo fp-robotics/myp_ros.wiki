@@ -109,3 +109,48 @@ rosrun myp_ros_tutorial adder
 ```sh
 rosrun myp_ros_tutorial subtractor
 ```
+
+Now it's time to turn these bits of code into proper ROS Nodes, so that we can start using the benefits of ROS.
+
+# Using Nodes
+Whilst we have now placed our code into our catkin workspace and can run them using rosrun, we have yet to actually utilize ROS at runtime. To do this, we must add some simple commands so that when run them, they do so under the ROS framework. Then, before we run them, we start the main ROS process, *roscore* which facilitates all ROS's functionalites.
+
+### roscore
+### Creating Nodes
+##### C++
+To make our C++ program run as a node, we only need to add two new lines:
+```cpp
+#include <stdio.h>
+#include "ros/ros.h"
+
+// Main loop
+int main()
+{
+  // Initialize the node
+  ros::init(argc, argv, "adder");
+
+  // Declare variables
+  int a, b, sum;
+
+  // Load in values
+  a = 1;
+  b = 2;
+
+  // Compute sum
+  sum = a + b;
+
+  // Print result
+  printf("%d + %d = %d\n", a, b, sum);
+}
+```
+The first of the two additions, `#include "ros/ros.h"`, is merely to import the standard ROS library.
+
+The second addition is the important one:
+```cpp
+ros::init(argc, argv, "adder", ros::init_options::AnonymousName);
+```
+Here, the node is initialized. It looks for a ROS Master process and lets it know of its existence as well as its name. 
+
+To apply these changes to the executable, rebuild your code now.
+
+##### Python
