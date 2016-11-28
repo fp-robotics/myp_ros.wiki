@@ -46,16 +46,15 @@ Now to tell catkin we would like it to compile this code with each call of *catk
 
 We will use this template to compile *adder.cpp*. Copy the following lines of code underneath the above comments:
 ```cmake
+# Declare a C++ executable
+add_executable(adder src/adder.cpp)
 
-## Declare a C++ executable
-# add_executable(myp_ros_tutorial_node src/myp_ros_tutorial_node.cpp)
+# Add cmake target dependencies of the executable
+# same as for the library above
+add_dependencies(adder ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 
-## Add cmake target dependencies of the executable
-## same as for the library above
-# add_dependencies(myp_ros_tutorial_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
-
-## Specify libraries to link a library or executable target against
-# target_link_libraries(myp_ros_tutorial_node
-#   ${catkin_LIBRARIES}
-# )
+# Specify libraries to link a library or executable target against
+target_link_libraries(adder
+  ${catkin_LIBRARIES}
+)
 ```
