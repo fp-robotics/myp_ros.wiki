@@ -26,7 +26,7 @@ int main()
 
 As a very first step, all we will do is learn how to compile this code with catkin and run it using ROS.
 
-### Compiling
+### Storing and Compiling
 To start with, let's put this code somewhere. If you have followed the previous tutorial and created a *myp_ros_tutorial* package, there should already be an automatically generated directory names _src_ inside *myp_ros_tutorial* directory. This is where we place all the source code for C++ executables. Go ahead and copy the above code snippet into a file named _adder.cpp_ inside *~/catkin_ws/src/myp_ros_tutorial/src*.
 
 Now to tell catkin we would like it to compile this code with each call of *catkin build*. Find the automatically generated *CMakeLists.txt* file inside the *myp_ros_tutroial* package directory. About three quarters down the file you should see some commented out lines of code which provide a template for adding C++ executables:
@@ -70,4 +70,10 @@ Notice the `source devel/setup.bash` at the end. Remember from the previous chap
 Sourcing the *setup.bash* will be important shortly, when we run the code, however before we do, let's also get a python script in our workspace.
 
 ### Python
-Python does not require compilation in order to execute the code however it is still a good idea to organize 
+Python does not require compilation however you should still organize your code appropriately. It is standard ROS practice to place Python files in a directory inside the package named _scripts_. Some ROS users choose to distinguish between Python which are intended to be run as executables by having a seperate _nodes_ directory, however for this tutorial we will simply place all our Python code in the _scripts_ folder.
+
+Create the _scripts_ directory under ~/catkin_ws/src/myp_ros_tutorials/scripts and place inside the following code into a file named *subtracter.py*:
+
+```python
+
+```
