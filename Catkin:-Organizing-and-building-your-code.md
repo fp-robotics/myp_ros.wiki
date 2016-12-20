@@ -12,7 +12,7 @@ or with pip using:
 pip install catkin_tools
 ```
 # Workspaces
-All your code needs to be organized into what is called a _catkin workspace_. Your catkin workspace is essentially the top level directory from which _catkin_ starts searching and building. You can name your workspace anything you like, and put it anywhere, however the convention is to append a *_ws* to the name. From here on we will name our workspace *catkin_ws* and place it in the home directory. If you are following using a different name and location, remember to replace all instances of `~/catkin_ws` with the correct path and name to your own workspace.
+All your code needs to be organized into what is called a _catkin workspace_. Your _catkin workspace_ is essentially the top level directory from which _catkin_ starts searching and building. You can name your workspace anything you like, and put it anywhere, however the convention is to append a *_ws* to the name. From here on we will name our workspace *catkin_ws* and place it in the home directory. If you are following using a different name and location, remember to replace all instances of `~/catkin_ws` with the correct path and name to your own workspace.
 
 ### Creating a workspace
 To create a workspace you simply need to create the directory as well as a second directory inside named _src_ which will hold all the source code, then move into this folder and run `catkin_init_workspace`:
