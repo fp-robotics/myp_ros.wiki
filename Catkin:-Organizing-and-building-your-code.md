@@ -1,5 +1,5 @@
 
-ROS uses a build tool called _catkin_ to organize its files, dependencies and compile C++ code as well as some other formats.
+ROS uses a build tool called _catkin_ to organize its files, handle dependencies and compile C++ code as well as some other formats.
 
 Using catkin, requires you to store your files in a particular way, otherwise your code will not compile. The reason for this is so that catkin can easily find the appropriate files, compile them if need be, and then make them available to ROS to be run.
 
