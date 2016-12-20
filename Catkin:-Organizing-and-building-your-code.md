@@ -33,7 +33,7 @@ catkin_init_workspace
 You now have a _catkin workspace_. It is empty, we will discuss where to put your code shortly, however let us first learn how to build your workspace and make it available to ROS.
 
 ### Building your workspace
-Whenever you want to build your code, you simply need to run the command `catkin build` from within any directory in that workspace. Then, _catkin_ will automatically generate some directories and place your compiled code in them. It also generates a setup.bash script so that your code gets added to the relevant paths.
+Whenever you want to build your code, you simply need to run the command `catkin build` from within any directory in that workspace. Then, _catkin_ will automatically generate some directories and place your compiled code in them. It also generates a script named *setup.bash* which makes your code available by appending the relevant paths.
 
 **The first time** you run `catkin build` it must be from within the root directory. After this it may be run from anywhere inside your workspace. Let us do this now on our empty workspace:
 ```
