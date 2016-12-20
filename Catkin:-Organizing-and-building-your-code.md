@@ -17,7 +17,12 @@ All your code needs to be organized into what is called a _catkin workspace_. Yo
 From here on we will name our workspace *catkin_ws* and place it in the home directory. If you are following this tutorial using a different name and location, remember to replace all instances of `~/catkin_ws` with the correct name and path to your own workspace.
 
 ### Creating a workspace
-To create a workspace you simply need to create the directory as well as a second directory inside named _src_ which will hold all the source code, then move into this folder and run `catkin_init_workspace`:
+To create a workspace you simply need to:
+* Create the workspace directory
+* Create a second directory inside named _src_ which will hold all the source code
+* From a terminal, `cd` into the _src_ directory and run `catkin_init_workspace`
+
+These steps can be achieved with the following commands:
 
 ```
 mkdir -p ~/catkin_ws/src
