@@ -53,7 +53,7 @@ As mentioned, the _setup.bash_ script adds the relevant executables to the relev
 ```
 echo "source ~/catkin_ws/devel/setup.bash" > ~/.bashrc
 ```
-Now every time you open a terminal, everything you last built in your workspace will be available. In the next tutorial, we will write some code that we will built, so before we do so let us lastly learn where we put this.
+Now every time you open a terminal, everything you last built in your workspace will be available. In the next tutorial, we will write some code that we will need to build, so before we do so let us lastly learn where we put this.
 
 # Packages
 Your source code within your _catkin_ must be organized into _packages_. A package is a collection of software which shares similar functionality and relevance. It is good practice to split your software into packages where you see parts of it that is not specific to the rest.
