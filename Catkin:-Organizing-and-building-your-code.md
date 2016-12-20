@@ -41,7 +41,7 @@ cd ~/catkin_ws
 catkin build
 ```
 
-You will notice that three directories have been generated: _build_, _devel_, and _log_. You do not need to worry about the exact contents of these directories. Just know that _log_ holds the log of the most recent build and _devel_ is where your compiled code and _setup.bash_ script is stored.
+You will notice that three directories have been generated: _build_, _devel_, and _log_. You do not need to worry about the exact contents of these directories. Just know that _log_ holds the log of the most recent build and _devel_ is where your compiled code as well as the _setup.bash_ script is stored.
 
 ### Cleaning your workspace
 In some cases, you may want re-build your workspace from scratch. One possible reason, is to test whether your workspace would build on another person's computer for the first time, to make sure you have not forgotten to specify a dependency.
