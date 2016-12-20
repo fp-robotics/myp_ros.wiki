@@ -70,9 +70,9 @@ Notice the `source devel/setup.bash` at the end. Remember from the previous chap
 Sourcing the *setup.bash* will be important shortly, when we run the code, however before we do, let's also get a python script in our workspace.
 
 ##### Python
-Python does not require compilation however you should still organize your code appropriately. It is standard ROS practice to place Python files in a directory inside the package named _scripts_. Some ROS users choose to distinguish between Python which are intended to be run as executables by having a seperate _nodes_ directory, however for this tutorial we will simply place all our Python code in the _scripts_ folder.
+Python does not require compilation however you should still organize your code appropriately. It is standard ROS practice to place Python files in a directory inside the package named _scripts_. Some ROS users choose to distinguish between Python files which are intended to be run as executables by having a seperate _nodes_ directory, however for this tutorial we will simply place all our Python code in the _scripts_ folder.
 
-Create the _scripts_ directory under ~/catkin_ws/src/myp_ros_tutorials/scripts and place inside the following code into a file named *subtracter.py*:
+Create the _scripts_ directory in ~/catkin_ws/src/myp_ros_tutorials/ and place inside the following code into a file named *subtractor.py*:
 
 ```python
 #!/usr/bin/env python
@@ -90,7 +90,7 @@ roscd myp_ros_tutorial/scripts
 chmod +x subtractor.py
 ```
 ### Running
-With your C++ code compiled and your Python script executable, you would normally your code by typing in the path to that file. The Python file is simply in the *scripts* directory and catkin places your C++ executable in `~/catkin_ws/devel/lib/myp_ros_tutorial`. To run each you would run each of the following:
+With your C++ code compiled and your Python script executable, you would normally run your code by typing in the path to that file. The Python file is simply in the *scripts* directory and catkin places your C++ executable in `~/catkin_ws/devel/lib/myp_ros_tutorial`. Therefore you would normally run each of them with the following commands, respectively:
 ```sh
 ~/catkin_ws/devel/lib/myp_ros_tutorial/adder
 ```
@@ -110,12 +110,23 @@ rosrun myp_ros_tutorial adder
 rosrun myp_ros_tutorial subtractor
 ```
 
-Now it's time to turn these bits of code into proper ROS Nodes, so that we can start using the benefits of ROS.
+It is worth noting here that we haven't actually used any of the ROS libraries yet. Here we are simply demonstrating an easy way to run your code when it is organized into packages. Once we start using the ROS library correctly in our code however, running such an executable will create what is called a _node_.
+
+So now it's time to turn these bits of code into proper ROS Nodes, so that we can start using the benefits of ROS.
 
 # Using Nodes
-Whilst we have now placed our code into our catkin workspace and can run them using rosrun, we have yet to actually utilize ROS at runtime. To do this, we must add some simple commands so that when run them, they do so under the ROS framework. Then, before we run them, we start the main ROS process, *roscore* which facilitates all ROS's functionalites.
+As mentioned above, whilst we have now placed our code into our catkin workspace and can run them using rosrun, we have yet to actually utilize ROS at runtime. To do this, we must add some simple commands so that when run them, they do so under the ROS framework. Then, before we run them, we start the main ROS process, *roscore* which facilitates all ROS's functionalites.
 
 ### roscore
+The __roscore__ process is a necessary background purpose for the running of any ROS node. If you try and start a node before this process has begun it will simply wait until you start a __roscore__ before it does anything.
+
+Running __roscore__ generates a _ROS Master_ process to organize all communication between nodes as well as ROS Logging process to organize logging. To run a __roscore__ simply open a terminal and enter:
+```sh
+roscore
+```
+
+If you receive any errors, please check your network configuration LINK HERE.
+
 ### Creating Nodes
 ##### C++
 To make our C++ program run as a node, we only need to add two new lines:
