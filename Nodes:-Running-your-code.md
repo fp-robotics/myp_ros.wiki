@@ -27,7 +27,7 @@ int main()
 
 As a very first step, all we will do is learn how to compile this code with catkin and run it using ROS.
 
-To start with, let's put this code somewhere. If you have followed the previous tutorial and created a *myp_ros_tutorial* package, there should already be an automatically generated directory names _src_ inside *myp_ros_tutorial* directory. This is where we place all the source code for C++ executables. Go ahead and copy the above code snippet into a file named _adder.cpp_ inside *~/catkin_ws/src/myp_ros_tutorial/src*.
+To start with, let's put this code somewhere. If you have followed the previous tutorial and created a *myp_ros_tutorial* package, there should already be an automatically generated directory named _src_ inside *myp_ros_tutorial* directory. This is where we place all the source code for C++ executables. Go ahead and copy the above code snippet into a file named _adder.cpp_ inside *~/catkin_ws/src/myp_ros_tutorial/src*.
 
 Now to tell catkin we would like it to compile this code with each call of *catkin build*. Find the automatically generated *CMakeLists.txt* file inside the *myp_ros_tutroial* package directory. About three quarters down the file you should see some commented out lines of code which provide a template for adding C++ executables:
 
@@ -115,17 +115,17 @@ It is worth noting here that we haven't actually used any of the ROS libraries y
 So now it's time to turn these bits of code into proper ROS Nodes, so that we can start using the benefits of ROS.
 
 # Using Nodes
-As mentioned above, whilst we have now placed our code into our catkin workspace and can run them using rosrun, we have yet to actually utilize ROS at runtime. To do this, we must add some simple commands so that when run them, they do so under the ROS framework. Then, before we run them, we start the main ROS process, *roscore* which facilitates all ROS's functionalites.
+As mentioned above, whilst we have now placed our code into our catkin workspace and can run them using rosrun, we have yet to actually utilize ROS at runtime. To do this, we must add some simple commands so that when we run them, they do so under the ROS framework. Then, before we run them, we start the main ROS process, *roscore* which facilitates all ROS's functionalites.
 
 ### roscore
-The __roscore__ process is a necessary background purpose for the running of any ROS node. If you try and start a node before this process has begun it will simply wait until you start a __roscore__ before it does anything.
+The __roscore__ process is a necessary background process for the running of any ROS node. If you try and start a node before this process has begun it will simply wait until you start a __roscore__ before it does anything.
 
 Running __roscore__ generates a _ROS Master_ process to organize all communication between nodes as well as ROS Logging process to organize logging. To run a __roscore__ simply open a terminal and enter:
 ```sh
 roscore
 ```
 
-If you receive any errors, please check your network configuration LINK HERE.
+If you receive any errors, please check your network configuration [using this guide.](http://wiki.ros.org/ROS/NetworkSetup).
 
 ### Creating Nodes
 ##### C++
