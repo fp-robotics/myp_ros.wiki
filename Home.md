@@ -8,13 +8,17 @@
 ## New to ROS?
 If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob is a great tool to start learning ROS and these beginner tutorials will get you underway in no time:
 
-0. [Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
-1. [Introduction: The concept behind ROS](https://github.com/fp-robotics/myp_ros/wiki/Introduction:-The-Concept-behind-ROS)
-2. [Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)
-3. [Nodes: Running your code](https://github.com/fp-robotics/myp_ros/wiki/Nodes:-Running-your-code)
-4. Messages and Topics: Communicating between nodes
-5. Services: Calling functions between nodes
-6. Actions: Performing tasks over time
+1. [Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
+2. [Introduction: The concept behind ROS](https://github.com/fp-robotics/myp_ros/wiki/Introduction:-The-Concept-behind-ROS)
+3. [Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)
+4. [Nodes: Running your code](https://github.com/fp-robotics/myp_ros/wiki/Nodes:-Running-your-code)
+5. [Messages and Topics: Communicating between nodes](https://github.com/fp-robotics/myp_ros/wiki/Messages-and-Topics:-Communicating-between-nodes)
+6. Services: Calling functions between nodes
+7. Actions: Performing tasks over time
+8. Parameters: System-wide variables
+9. Launch: Organizing runtime
+10. Networking: Distributing across multiple machines
+
 
 <a name="install"></a>
 ## Installing myp_ros
