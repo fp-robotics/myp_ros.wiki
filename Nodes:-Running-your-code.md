@@ -192,3 +192,6 @@ rospy.init_node('subtractor')
 ```
 Once again, we look for a ROS Master and let it know of our name.
 
+___
+[Previous Tutorial <<< Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)  
+[Next Tutorial >>> Messages and Topics: Communicating between nodes](https://github.com/fp-robotics/myp_ros/wiki/Messages-and-Topics:-Communicating-between-nodes)
