@@ -1,12 +1,2 @@
-# Choose Your OS Configuration
-* [Ubuntu](#ubuntu)
-* [Other Linux Distros](#linux)
-* [Windows 10](#win10)
-* [OSX](#osx)
-* [Andriod](#android)
-
-<a name="ubuntu"></a>
-# Ubuntu
-## Xenial and Wily
-
-## Trusty and Saucy
+Please follow the following guide to install ROS on your machine:
+[ROS Kinetic installation instructions](http://wiki.ros.org/ROS/Installation)
