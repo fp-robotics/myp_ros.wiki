@@ -38,5 +38,5 @@ Since all the information is being passed between code in a define way, you have
 Ros has a widely ranged database of tools and functions contributed to by the open source community which can be used by any ROS user. There is no need to re-write code specific to your robot if it is already out there and working in ROS, saving you lots of time and effort. 
 
 ___
-[Previous Tutorial <<< Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
+[Previous Tutorial <<< Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)  
 [Next Tutorial >>> Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)
