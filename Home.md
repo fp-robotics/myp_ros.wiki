@@ -39,7 +39,7 @@ If your catkin workspace is a different directory, replace `~/catkin_ws/src` wit
 ## Using myp_ros
 Once you are familiar with ROS and setup to go, these intermediate tutorials will take you through the various ways you can use your PRob with ROS as well as how to contribute the new exciting things you develop to the online community:
 
-1. Connecting and Calibrating: Starting your session with PRob over ROS
+1. [Connecting and Calibrating: Starting your session with PRob over ROS](https://github.com/fp-robotics/myp_ros/wiki/Connecting-and-Calibrating:-Starting-your-session-with-PRob-over-ROS)
 2. Topics: Receiving information from PRob
 3. Services: Giving simple commands to the PRob
 4. Actions: Giving advanced commands to the PRob
