@@ -38,5 +38,16 @@ SensorData[]    sensors
 uint32          length
 ```
 
-Here we see there is a ROS time object named *stamp*, an array of SensorData messages named *sensors* and an unsigned 32-bit integer named *length*. The SensorData message is defined in **myp_ros/msg/SensorData.msg**. Since both these messages are part of the myp_ros package when we write SensorData ROS knows it is the message defined in myp_ros. If we wanted to a message from another package, we would need to indicate which package we are getting the message from, for example `std_msgs/ColorRGB color`.
+Here we see there is a ROS time object named *stamp*, an array of SensorData messages named *sensors* and an unsigned 32-bit integer named *length*. The SensorData message is defined in **myp_ros/msg/SensorData.msg**. Since both these messages are part of the myp_ros package when we write SensorData ROS knows it is the message defined in myp_ros. If we wanted to use a message from another package, we would need to indicate which package we are getting the message from, for example `std_msgs/ColorRGB color`.
 
+### Creating a Message
+So now that we know how messages are structured, let's build one.
+
+
+
+
+# ROS Topics
+For a more comprehensive overview of ROS topics, see the [official ROS wiki entry on topics.](http://wiki.ros.org/Topics) This tutorial just extracts the most essential information from this page to get you udnerway quickly.
+
+##
+ROS Topics are the mechanism used to pass messages between nodes. When a node wants to make information available to other nodes at run-time, it **publishes** messages to a **topic**. A topic is a unique string
