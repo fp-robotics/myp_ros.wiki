@@ -79,7 +79,6 @@ Now find the following commented out lines:
 
 We are going to remove the comments and enter our new message file name so that at build-time it the corresponding headers and files are generated. Replace these commented out lines with:
 
-
 ```cmake
 # Generate messages in the 'msg' folder
 add_message_files(
@@ -88,6 +87,45 @@ add_message_files(
 )
 ```
 This changes tells the compiler which messages to find and build. 
+
+Also replace the following commented lines:
+```cmake
+# Generate added messages and services with any dependencies listed here
+# generate_messages(
+#   DEPENDENCIES
+#   std_msgs
+# )
+```
+so that it looks like this:
+```cmake
+# Generate added messages and services with any dependencies listed here
+ generate_messages(
+   DEPENDENCIES
+   std_msgs
+)
+```
+This part calls the command to generate the messages.
+
+One last change to this file needs to be to change this section:
+```cmake
+catkin_package(
+#  INCLUDE_DIRS include
+#  LIBRARIES myp_ros_tutorial
+#  CATKIN_DEPENDS roscpp rospy std_msgs
+#  DEPENDS system_lib
+)
+```
+
+so that the CATKIN_DEPENDS line is uncommented and followed by message_generation:
+
+```cmake
+catkin_package(
+#  INCLUDE_DIRS include
+#  LIBRARIES myp_ros_tutorial
+  CATKIN_DEPENDS message_runtime
+#  DEPENDS system_lib
+)
+```
 
 We also need to make a change in *package.xml* to reflect the new dependencies. Towards the end of the file, you will see some lines like this:
 ```xml
@@ -133,6 +171,110 @@ Before anybody has subscribed to their magazine, no deliveries are being made (i
 # Adding Publishers to Nodes
 Now that we understand messages and topics, let's use them in our two nodes.
 
+##### C++
+The new adder node looks like this:
+```cpp
+#include <stdio.h>
+#include <sstream>
+#include "ros/ros.h"
+#include "myp_ros_tutorial/IntsAndText.h"
+
+// Main loop
+int main(int argc, char **argv)
+{
+  // Initialize the node
+  ros::init(argc, argv, "adder");
+  ros::NodeHandle n;
+  
+  // Create a publisher
+  ros:: Publisher pub = n.advertise<myp_ros_tutorial::IntsAndText>("addition", 100);
+  
+  // Create a rate
+  ros::Rate rate(1); // 1 message per second
+
+  // Declare variables
+  int a, b, sum;
+
+  // Load in values
+  a = 1;
+  b = 2;
+
+  // Run our code in a loop until node is shutdown
+  while (ros::ok())
+  {
+    // Compute sum
+    sum = a + b;
+
+    // Create string stream explaining result
+    std::stringstream text;
+    text << a << " + " << b << " = " << sum;
+    
+    // Create message
+    myp_ros_tutorial::IntsAndText message;
+    
+    // Load in message components
+    message.first = a;
+    message.second = b;
+    message.third = sum;
+    message.text = text.str();
+    
+    // Publish the message
+    pub.publish(message);
+    
+    // Sleep to fix loop rate
+    rate.sleep();
+  }
+}
+```
+The publisher is created with the following line:
+
+```cpp
+  // Create a publisher
+  ros:: Publisher pub = n.advertise<myp_ros_tutorial::IntsAndText>("addition", 100);
+```
+We give the name of the topic we want to publish to as the first argument and queue size as the second. The message type is passed as the template parameter. The queue size tells ROS how many old messages to keep if our code is trying to publish messages faster than the connection to the subscriber can handle.
+
+We then also set up a rate so we can easily control how fast the messages are published:
+```cpp
+  // Create a rate
+  ros::Rate rate(1); // 1 message per second
+```
+
+Next, we put the computation into a loop that will only exit when the node is killed:
+```cpp
+  // Run our code in a loop until node is shutdown
+  while (ros::ok())
+  {
+```
+The `rospy.is_shutdown()` function only returns true when a shutdown signal is sent to the node either via CTRL+C, some other process requesting the node to terminate (such as rosnode kill).
+
+We also removed the print statement and instead stored this string as a variable we want to include in our message:
+```cpp
+    // Create string stream explaining result
+    std::stringstream text;
+    text << a << " + " << b << " = " << sum;
+```
+Then, we create an instance of the message, and assign the correct components to the message variables. We then publish this message through the publisher we created earlier:
+```cpp
+    // Create message
+    myp_ros_tutorial::IntsAndText message;
+    
+    // Load in message components
+    message.first = a;
+    message.second = b;
+    message.third = sum;
+    message.text = text.str();
+    
+    // Publish the message
+    pub.publish(message);
+```
+Finally, we call the Rate object's sleep function to sleep the appropriate ammount of time so that our while loop runs at 1Hz:
+```cpp
+    // Sleep to fix loop rate
+    rate.sleep();
+```
+
+
 ##### Python
 The new subtractor node looks like this:
 ```python
@@ -164,13 +306,18 @@ while not rospy.is_shutdown():
     text = str(c) + ' - ' + str(d) + ' = ' + str(result)
 
     # Load everything into the message
-    message = IntsAndText(first=c, second=d, result=result, text=text)
+    message = IntsAndText(first=c, second=d, third=result, text=text)
 
     # Publish the result
     pub.publish(message)
+    
+    # Sleep to fix loop rate
+    rate.sleep()
 
 ```
+
 The publisher is created with the following line:
+
 ```python
 # Create Publisher
 pub = rospy.Publisher('subtraction', IntsAndText, queue_size=100)
@@ -195,13 +342,18 @@ We also removed the print statement and instead stored this string as a variable
     # Create string explaining result
     text = str(c) + ' - ' + str(d) + ' = ' + str(result)
 ```
-Finally, we create the message, using keyword arguments to assign the correct message components and publish this message through the publisher we created earlier:
+Then, we create the message, using keyword arguments to assign the correct message components and publish this message through the publisher we created earlier:
 ```python
     # Load everything into the message
-    message = IntsAndText(first=c, second=d, result=result, text=text)
+    message = IntsAndText(first=c, second=d, third=result, text=text)
 
     # Publish the result
     pub.publish(message)
+```
+Finally, we call the Rate object's sleep function to sleep the appropriate ammount of time so that our while loop runs at 1Hz:
+```python
+    # Sleep to fix loop rate
+    rate.sleep()
 ```
 
 ### Testing the Publishers
@@ -211,4 +363,6 @@ Now run both your nodes in their own terminals, as well as a roscore. In a new t
 
 To see what messages are being published, enter `rostopic echo /addition` (again the slash allows for tab-completion). You will now see the messages being published on the topic.
 
-# Adding a 
+# Adding Subscribers
+Now we are going to add subscribers to each of our nodes. In the C++, we will subscribe to a new topic, named "a" which we will publish to from the command line. In the Python node, we will subscibe to the adder's "addition" topic, forming a connection between the two nodes.
+
