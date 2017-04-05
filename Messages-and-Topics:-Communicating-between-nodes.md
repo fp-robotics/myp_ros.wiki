@@ -31,9 +31,9 @@ The available built-in types are:
 |time |secs/nsecs unsigned 32-bit ints | [ros::Time](http://docs.ros.org/api/rostime/html/classros_1_1Time.html) | [rospy.Time](http://www.ros.org/doc/api/rospy/html/rospy.rostime.Time-class.html) | duration | secs/nsecs signed 32-bit ints |[ros::Duration](http://docs.ros.org/api/rostime/html/classros_1_1Duration.html) |[rospy.Duration](http://www.ros.org/doc/api/rospy/html/rospy.rostime.Duration-class.html) |
 
 
-A good example is the myp_ros/msg/SensorPacket.msg file:
-´´´
+A good example is the **myp_ros/msg/SensorPacket.msg** file:
+```
 time stamp
 SensorData[] sensors
 uint32 length
-´´´
+```
