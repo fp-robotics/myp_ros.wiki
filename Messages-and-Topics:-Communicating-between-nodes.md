@@ -13,6 +13,7 @@ fieldtype3 fieldname3
 Here, *fieldtype1* refers to the type of the object named *fieldname1* and can be either a built-in type or a the name of another ROS message. You can append a ´[]´ to the field name to indicate that object is an array of that type.
 
 The available built-in types are:
+
 |Primitive Type |Serialization |C++ |Python |
 |---------------|--------------|----|-------|
 |bool (1) |unsigned 8-bit int |`uint8_t` (2) |`bool` |
