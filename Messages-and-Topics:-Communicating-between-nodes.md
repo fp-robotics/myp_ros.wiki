@@ -1,5 +1,5 @@
 # ROS Messages
-For a more comprehensive overview of ROS messages, see the [official ROS wiki entry on messages.](http://wiki.ros.org/msg) This tutorial just extracts the most essential information from this page to get you udnerway quickly.
+For a more comprehensive overview of ROS messages, see the [official ROS wiki entry on messages.](http://wiki.ros.org/msg) This tutorial just extracts the most essential information from this page to get you underway quickly.
 
 ### What is a ROS message?
 ROS messages are simple data structures which contain information that is to be passed from one node to another. Each message is of a particular message type, which defines the type of information it stores. Message types are described in ROS's *.msg* format which is used to generate corresponding C++ headers and Python files at build-time to allow these messages to be used across either language.
@@ -47,9 +47,10 @@ Create a directory in *myp\_ros\_tutorial* named *msg*. This is where all messag
 
 In that directory, create a file called *IntsAndText.msg* which contains the folowing:
 ```
-int32 c
-int32 d
-string message
+int32 first
+int32 second
+int32 third
+string text
 ```
 Now we need to make sure the appropriate C++ headers and Python files are generated from this message description. Go into the CMakeLists.txt file once again and the line `message_generation` to the `find_package` call at the top of the CMakeLists.txt so that it looks like this:
 ```cmake
@@ -114,7 +115,100 @@ All you need to do is add two tags, `<build_depend>message_generation</build_dep
 Now simply rebuild your workspace and run `source ~/.bashrc`.
 
 # ROS Topics
-For a more comprehensive overview of ROS topics, see the [official ROS wiki entry on topics.](http://wiki.ros.org/Topics) This tutorial just extracts the most essential information from this page to get you udnerway quickly.
+For a more comprehensive overview of ROS topics, see the [official ROS wiki entry on topics.](http://wiki.ros.org/Topics) This tutorial just extracts the most essential information from this page to get you underway quickly.
 
-##
-ROS Topics are the mechanism used to pass messages between nodes. When a node wants to make information available to other nodes at run-time, it **publishes** messages to a **topic**. A topic is a unique string
+## What are ROS Topics?
+ROS Topics are the mechanism used to pass messages between nodes. When a node wants to make information available to other nodes at run-time, it **publishes** messages to a **topic**. A topic is a unique string and is associated with a particular message type. Topics are created when a node creates a **publisher**, the topic is registered with the Master as well as its message type and the node which is publishing it. After that, other nodes may receive the messages published to this topic using a **subscriber**.
+
+## Publishers and Subscribers
+Publishers are classes provided by the ROS library which are used to **publish** messages to a **topic**. Subscribers are classes used to receive messages from topics. Once a subscriber subscribes to a particular topic, the Master manages a connection between the publishing node and the subscribing node, so that the information is passed directly between the two processes.
+
+This means that when you **publish** messages to a topic that no node subscribes too, no information is actually being communicated, since no connections have been established. When a topic has multiple subscribers, both subscribers receive the same messages since at the same time since two individual connections are setup between the publisher and each subscriber.
+
+## An Analogy
+To use a quirky analogy, think of the Master as a big online shop which sells magazines. A new publisher (in both senses of the word) decides to start selling their weekly magazine on this online shop, so they advertise their magazine on the shop's website (they register a topic). 
+
+Before anybody has subscribed to their magazine, no deliveries are being made (in the same way that no ROS messages are being communicated yet). After somebody subscribes, the online shop passes the subscriber's address to the magazine publisher and the publisher delivers the magazine directly to the subscriber (in the same way the Master manages a direct connection). Multiple magazine subscribers receive the same magazine at the same time since the publisher can make as many magazines as deliveries they need to make.
+
+# Adding Publishers to Nodes
+Now that we understand messages and topics, let's use them in our two nodes.
+
+##### Python
+The new subtractor node looks like this:
+```python
+#!/usr/bin/env python
+
+import rospy
+from myp_ros_tutorial.msg import IntsAndText
+
+# Initialize the node
+rospy.init_node('subtractor')
+
+# Create Publisher
+pub = rospy.Publisher('subtraction', IntsAndText)
+
+# Create a rate
+rate = rospy.Rate(1) # 1 message per second
+
+# Initialize the variables
+c = 3
+d = 2
+
+# Run our code in a loop until node is shutdown
+while not rospy.is_shutdown():
+    
+    # Compute subtraction
+    result = c - d
+
+    # Create string explaining result
+    text = str(c) + ' - ' + str(d) + ' = ' + str(result)
+
+    # Load everything into the message
+    message = IntsAndText(first=c, second=d, result=result, text=text)
+
+    # Publish the result
+    pub.publish(message)
+
+```
+The publisher is created with the following line:
+```python
+# Create Publisher
+pub = rospy.Publisher('subtraction', IntsAndText, queue_size=100)
+```
+We give the name of the topic we want to publish to as the first argument and the type of message as the second. The queue size tells ROS how many old messages to keep if our code is trying to publish messages faster than the connection to the subscriber can handle.
+
+We then also set up a rate so we can easily control how fast the messages are published:
+```python
+# Create a rate
+rate = rospy.Rate(1) # 1 message per second
+```
+
+Next, we put the computation into a loop that will only exit when the node is killed:
+```python
+# Run our code in a loop until node is shutdown
+while not rospy.is_shutdown():
+```
+The `rospy.is_shutdown()` function only returns true when a shutdown signal is sent to the node either via CTRL+C, some other process requesting the node to terminate (such as rosnode kill).
+
+We also removed the print statement and instead stored this string as a variable we want to include in our message:
+```python
+    # Create string explaining result
+    text = str(c) + ' - ' + str(d) + ' = ' + str(result)
+```
+Finally, we create the message, using keyword arguments to assign the correct message components and publish this message through the publisher we created earlier:
+```python
+    # Load everything into the message
+    message = IntsAndText(first=c, second=d, result=result, text=text)
+
+    # Publish the result
+    pub.publish(message)
+```
+
+### Testing the Publishers
+Rebuild your workspace to apply the changes to the C++ node.
+
+Now run both your nodes in their own terminals, as well as a roscore. In a new terminal, type `rostopic list` and you should see both your "subtraction" and "addition" topics in the outputted list.
+
+To see what messages are being published, enter `rostopic echo /addition` (again the slash allows for tab-completion). You will now see the messages being published on the topic.
+
+# Adding a 
