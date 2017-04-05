@@ -157,7 +157,7 @@ int main(int argc, char **argv)
 ```
 The first of the two additions, `#include "ros/ros.h"`, is merely to import the standard ROS library.
 
-The second adn third additions are the important one:
+The second and third additions are the important one:
 ```cpp
 ros::init(argc, argv, "adder");
 ros::NodeHandle n;
@@ -194,6 +194,76 @@ rospy.init_node('subtractor')
 ```
 Once again, we look for a ROS Master and let it know of our name.
 
+To test these nodes, first make sure you have a roscore process running in a terminal. Then run `rosrun myp_ros_tutorial adder` in one terminal and `rosrun myp_ros_tutorial subtractor.py` in another. They should run exactly as before these modifications as long as there is a roscore running.
+
+You can also shutdown your roscore and try running the nodes again. You will see they will output a message indicating no master was found and that they are waiting for one. Then, once you start a roscore process, they will find it themselves, register and run as normal.
+
+### Spinning
+When you run each of these nodes, they exit immediately after printing their results. Often we want nodes to stay active until we decide they should shutdown. 
+
+In both C++ and Python ROS provides a "spin" function which prevents the code from exiting whilst still being able to perform callback tasks and without taking too much CPU in an idle state. We will now add `ros::spin()` and `rospy.spin()` to the ends of our nodes so that they stay active until we decide to shut them down.
+
+##### C++
+To make our C++ program run as a node, we only need to add three new lines:
+```cpp
+#include <stdio.h>
+#include "ros/ros.h"
+
+// Main loop
+int main(int argc, char **argv)
+{
+  // Initialize the node
+  ros::init(argc, argv, "adder");
+  ros::NodeHandle n;
+
+  // Declare variables
+  int a, b, sum;
+
+  // Load in values
+  a = 1;
+  b = 2;
+
+  // Compute sum
+  sum = a + b;
+
+  // Print result
+  printf("%d + %d = %d\n", a, b, sum);
+
+  # Spin to avoid exiting
+  ros::spin();
+}
+```
+
+##### Python
+```python
+#!/usr/bin/env python
+
+import rospy
+
+# Initialize the node
+rospy.init_node('subtractor')
+
+# Initialize the variables
+c = 3
+d = 2
+
+# Compute subtraction
+result = c - d
+
+# Print result
+print(str(c) + ' - ' + str(d) + ' = ' + str(result))
+
+# Spin to avoid exiting
+rospy.spin()
+```
+Rebuild your code to update the C++ node.
+
+### Managing Nodes
+Once again, run each of these nodes in their own terminal, make sure you also have a master running (it can be the same one from before if you haven't shut it down yet). Now open a new terminal and enter `rosnode list`. You will see both the "adder" and "subtractor" nodes listed as well as "rosout" which is the logging node automatically created by the Master.
+
+**rosnode** is a command line tool that lets you get information about the nodes running in your distributed system as well as shut them down. Try shutting down the subtractor node with `rosnode kill subtractor`. If you check the terminal in which this node was running, the process should have stopped along with giving some information on the shutdown.
+
+Any name in ROS, for example "adder", can also be used with a forward slash before it. When using a forward slash at the beginning of a name, ROS command line tools provide tab-completion functionality, so you can interact quicker. Try shutting down the "adder" node using rosnode and tab-completion with `rosnode kill /adder`.
 ___
 [Previous Tutorial <<< Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)  
 [Next Tutorial >>> Messages and Topics: Communicating between nodes](https://github.com/fp-robotics/myp_ros/wiki/Messages-and-Topics:-Communicating-between-nodes)
