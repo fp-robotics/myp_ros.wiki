@@ -10,7 +10,7 @@ fieldtype1 fieldname1
 fieldtype2 fieldname2
 fieldtype3 fieldname3
 ```
-Here, *fieldtype1* refers to the type of the object named *fieldname1* and can be either a built-in type or a the name of another ROS message. You can append a ´[]´ to the field name to indicate that object is an array of that type.
+Here, *fieldtype1* refers to the type of the object named *fieldname1* and can be either a built-in type or a the name of another ROS message. You can append a `[]` to the field name to indicate that object is an array of that type.
 
 The available built-in types are:
 
@@ -33,7 +33,10 @@ The available built-in types are:
 
 A good example is the **myp_ros/msg/SensorPacket.msg** file:
 ```
-time stamp
-SensorData[] sensors
-uint32 length
+time            stamp
+SensorData[]    sensors
+uint32          length
 ```
+
+Here we see there is a ROS time object named *stamp*, an array of SensorData messages named *sensors* and an unsigned 32-bit integer named *length*. The SensorData message is defined in **myp_ros/msg/SensorData.msg**. Since both these messages are part of the myp_ros package when we write SensorData ROS knows it is the message defined in myp_ros. If we wanted to a message from another package, we would need to indicate which package we are getting the message from, for example `std_msgs/ColorRGB color`.
+
