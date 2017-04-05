@@ -8,7 +8,7 @@ Let's say that you have a simple C++ program that adds two integers and prints t
 #include <stdio.h>
 
 // Main loop
-int main()
+int main(int argc, char *argv[])
 {
   // Declare variables
   int a, b, sum;
@@ -135,7 +135,7 @@ To make our C++ program run as a node, we only need to add two new lines:
 #include "ros/ros.h"
 
 // Main loop
-int main()
+int main(int argc, char *argv[])
 {
   // Initialize the node
   ros::init(argc, argv, "adder");
