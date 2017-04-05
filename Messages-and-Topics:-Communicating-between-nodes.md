@@ -13,22 +13,22 @@ fieldtype3 fieldname3
 Here, *fieldtype1* refers to the type of the object named *fieldname1* and can be either a built-in type or a the name of another ROS message. You can append a ´[]´ to the field name to indicate that object is an array of that type.
 
 The available built-in types are:
-**Built-in types**:
-||***Primitive Type*** ||***Serialization*** ||***C++*** ||***Python*** ||
-||bool (1) ||unsigned 8-bit int ||`uint8_t` (2) ||`bool` ||
-||int8 ||signed 8-bit int ||`int8_t` ||`int` ||
-||uint8 ||unsigned 8-bit int ||`uint8_t` ||`int` (3) ||
-||int16 ||signed 16-bit int ||`int16_t` ||`int` ||
-||uint16 ||unsigned 16-bit int ||`uint16_t` ||`int` ||
-||int32 ||signed 32-bit int ||`int32_t` ||`int` ||
-||uint32 ||unsigned 32-bit int ||`uint32_t` ||`int` ||
-||int64 ||signed 64-bit int ||`int64_t` ||`long` ||
-||uint64 ||unsigned 64-bit int ||`uint64_t` ||`long` ||
-||float32 ||32-bit IEEE float ||`float` ||`float` ||
-||float64 ||64-bit IEEE float ||`double` ||`float` ||
-||string ||ascii string (4) ||`std::string` ||`str` ||
-||time ||secs/nsecs unsigned 32-bit ints ||[[http://docs.ros.org/api/rostime/html/classros_1_1Time.html|ros::Time]] ||[[http://www.ros.org/doc/api/rospy/html/rospy.rostime.Time-class.html|rospy.Time]] ||
-||duration ||secs/nsecs signed 32-bit ints ||[[http://docs.ros.org/api/rostime/html/classros_1_1Duration.html|ros::Duration]] ||[[http://www.ros.org/doc/api/rospy/html/rospy.rostime.Duration-class.html|rospy.Duration]] ||
+|Primitive Type |Serialization |C++ |Python |
+|---------------|--------------|----|-------|
+|bool (1) |unsigned 8-bit int |`uint8_t` (2) |`bool` |
+|int8 |signed 8-bit int |`int8_t` |`int` |
+|uint8 |unsigned 8-bit int |`uint8_t` |`int` (3) |
+|int16 |signed 16-bit int |`int16_t` |`int` |
+|uint16 |unsigned 16-bit int |`uint16_t` |`int` |
+|int32 |signed 32-bit int |`int32_t` |`int` |
+|uint32 |unsigned 32-bit int |`uint32_t` |`int` |
+|int64 |signed 64-bit int |`int64_t` |`long` |
+|uint64 |unsigned 64-bit int |`uint64_t` |`long` |
+|float32 |32-bit IEEE float |`float` |`float` |
+|float64 |64-bit IEEE float |`double` |`float` |
+|string |ascii string (4) |`std::string` |`str` |
+|time |secs/nsecs unsigned 32-bit ints | [ros::Time](http://docs.ros.org/api/rostime/html/classros_1_1Time.html) | [rospy.Time](http://www.ros.org/doc/api/rospy/html/rospy.rostime.Time-class.html) | duration | secs/nsecs signed 32-bit ints |[ros::Duration](http://docs.ros.org/api/rostime/html/classros_1_1Duration.html) |[rospy.Duration](http://www.ros.org/doc/api/rospy/html/rospy.rostime.Duration-class.html) |
+
 
 A good example is the myp_ros/msg/SensorPacket.msg file:
 ´´´
