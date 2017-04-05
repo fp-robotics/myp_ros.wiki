@@ -129,7 +129,7 @@ If you receive any errors, please check your network configuration [using this g
 
 ### Creating Nodes
 ##### C++
-To make our C++ program run as a node, we only need to add two new lines:
+To make our C++ program run as a node, we only need to add three new lines:
 ```cpp
 #include <stdio.h>
 #include "ros/ros.h"
@@ -139,6 +139,7 @@ int main(int argc, char *argv[])
 {
   // Initialize the node
   ros::init(argc, argv, "adder");
+  ros::NodeHandle n;
 
   // Declare variables
   int a, b, sum;
@@ -156,11 +157,12 @@ int main(int argc, char *argv[])
 ```
 The first of the two additions, `#include "ros/ros.h"`, is merely to import the standard ROS library.
 
-The second addition is the important one:
+The second adn third additions are the important one:
 ```cpp
-ros::init(argc, argv, "adder", ros::init_options::AnonymousName);
+ros::init(argc, argv, "adder");
+ros::NodeHandle n;
 ```
-Here, the node is initialized. It looks for a ROS Master process and lets it know of its existence as well as its name. 
+Here, the node is given a name with the call to `ros::init` and then initialized with this name with the creation of the NodeHandle. At this point it looks for a ROS Master and registers itself as a new node to the system.
 
 To apply these changes to the executable, rebuild your code now.
 
