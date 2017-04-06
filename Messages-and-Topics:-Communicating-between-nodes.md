@@ -587,3 +587,49 @@ The rest of the code remains almost identical, except that we replace c and d wi
     # Publish the result
     pub.publish(message)
 ```
+### Testing the Subscribers
+Rebuild your workspace to apply the changes to the C++ node.
+
+Now run both your nodes in their own terminals, as well as a roscore. In a new terminal, type `rostopic list` and you should see both your "subtraction" and "addition" topics in the outputted list.
+
+Now let's publish something to the "split_me" topic:
+```bash
+rostopic pub /split_me std_msgs/Int32 3
+```
+Here we are using the rostopic command line tool to directly publish a message to the "split_me" topic. Again, tab-completion is supported, so you should be able to start pressing tab from `rostopic pub /s` up until you have `rostopic pub /split_me std_msgs/Int32`. If you press tab one more time you will get `rostopic pub /split_me std_msgs/Int32 "data: 0"`, this is just the explicit way of defining a message in the command line. Since data is the first and only element of this message type, simply entering 3 is equivalent to "data: 3".
+
+You will notice the text after entering this command:
+```
+publishing and latching message. Press ctrl-C to terminate
+```
+"Latching" means that the last message published is saved and automatically sent to any future subscribers that connect.
+
+In the shell running the adder node you should see something like this:
+```
+[ INFO] [1491474897.530111857]: 3 becomes 1 and 2
+```
+`[ INFO]` indicates that the logging level of the output is INFO, i.e it is simply providing information, there is no error ([ ERROR]) or warning ([ WARN]) being displayed. The second square brackets contains the time in nanoseconds since the master was started, so we know when this information is logged. Finally we see the output.
+
+This whole time, the adder node has also been publishing it's addition data to the "addition" topic, which out subtractor node is subscribed to. Let us see if this connection is working:
+```bash
+rostopic echo /subtraction
+```
+You should see that the subtractor now uses the second and third integers from the messages published by the adder to perform its subtraction.
+
+## Visualizing connections
+We will now automatically create a diagram of all the connections in our system.
+
+First of all make sure you have a **roscore**, the **adder** node and the **subtractor** node running. Also make sure you have `rostopic pub /split_me std_msgs/Int32 3` running in a terminal, keep it latched (don't press CTRL-C. For simplicity, only have one `rostopic pub` shell running.
+
+Now we have our system set up. To make sure we are keeping track of the current up-to-date system connections, run:
+```bash
+rosnode cleanup
+```
+
+And now, simply run:
+```bash
+rqt_graph
+```
+You will see a graph showing the nodes and how they are connected with various topics. Note that your command line publisher is treated as a node.
+
+Congratulations! You have successfully set up a connected ROS system!
