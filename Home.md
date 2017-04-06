@@ -13,11 +13,12 @@ If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob i
 3. [Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)
 4. [Nodes: Running your code](https://github.com/fp-robotics/myp_ros/wiki/Nodes:-Running-your-code)
 5. [Messages and Topics: Communicating between nodes](https://github.com/fp-robotics/myp_ros/wiki/Messages-and-Topics:-Communicating-between-nodes)
-6. Services: Calling functions between nodes
-7. Actions: Performing tasks over time
-8. Parameters: System-wide variables
-9. Launch: Organizing runtime
-10. Networking: Distributing across multiple machines
+
+[//]: # (6. Services: Calling functions between nodes)
+[//]: # (7. Actions: Performing tasks over time)
+[//]: # (8. Parameters: System-wide variables)
+[//]: # (9. Launch: Organizing run-time)
+[//]: # (10. Networking: Distributing across multiple machines)
 
 
 <a name="install"></a>
