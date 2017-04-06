@@ -22,7 +22,7 @@ PRob publishes the following topics:
   * myp\_ros/SensorPacket
   * All the current sensors and their values
 
-The actions provided by PRob will also publish the below topics, which will be discussed in the actions sections of this tutorial.
+The actions provided by PRob will also publish the below topics, which will be discussed in the actions sections of these tutorials.
 * /move\_joint\_action/cancel
 * /move\_joint\_action/feedback
 * /move\_joint\_action/goal
