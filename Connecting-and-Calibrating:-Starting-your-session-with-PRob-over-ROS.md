@@ -119,3 +119,6 @@ rospy.loginfo(resp.message)
 # Now to disconnect
 resp = connect('disconnect', '', '')
 ``` 
+
+---
+[Next Tutorial >>> Topics: Receiving information from PRob](https://github.com/fp-robotics/myp_ros/wiki/Topics:-Receiving-information-from-PRob)
