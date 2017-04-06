@@ -364,5 +364,226 @@ Now run both your nodes in their own terminals, as well as a roscore. In a new t
 To see what messages are being published, enter `rostopic echo /addition` (again the slash allows for tab-completion). You will now see the messages being published on the topic.
 
 # Adding Subscribers
-Now we are going to add subscribers to each of our nodes. In the C++, we will subscribe to a new topic, named "a" which we will publish to from the command line. In the Python node, we will subscibe to the adder's "addition" topic, forming a connection between the two nodes.
+Now we are going to add subscribers to each of our nodes. In the C++, we will subscribe to a new topic, named "split_me" which we will publish to directly from the command line. In the Python node, we will subscribe to the adder's "addition" topic, forming a connection between the two nodes.
 
+##### C++
+The new adder node looks like this:
+```cpp
+#include <stdio.h>
+#include <sstream>
+#include "ros/ros.h"
+#include "myp_ros_tutorial/IntsAndText.h"
+#include "std_msgs/Int32.h"
+
+/**
+ * Callback function which is called everytime a message is published
+ * on the "split_me" topic. That message is passed as the argument "msg"
+ */
+void split_callback(const std_msgs::Int32::ConstPtr& msg)
+{
+  // Create divider to split the integer
+  int splitter = 2;
+  
+  // Split the integer stored in the message by dereferencing the data attribute
+  int part_1 = msg->data / splitter;
+  int part_2 = msg->data - part_1;
+  
+  // Print out the reuslt using ROS_INFO so that the print also gets logged
+  ROS_INFO("%d becomes %d and %d", msg->data, part_1, part_2);
+}
+
+// Main loop
+int main(int argc, char **argv)
+{
+  // Initialize the node
+  ros::init(argc, argv, "adder");
+  ros::NodeHandle n;
+  
+  // Create a publisher
+  ros:: Publisher pub = n.advertise<myp_ros_tutorial::IntsAndText>("addition", 100);
+  
+  // Create a subscriber
+  ros::Subscriber sub = n.subscribe("split_me", 100, split_callback);
+  
+  // Create a rate
+  ros::Rate rate(1); // 1 message per second
+
+  // Declare variables
+  int a, b, sum;
+
+  // Load in values
+  a = 1;
+  b = 2;
+
+  // Run our code in a loop until node is shutdown
+  while (ros::ok())
+  {
+    // Compute sum
+    sum = a + b;
+
+    // Create string stream explaining result
+    std::stringstream text;
+    text << a << " + " << b << " = " << sum;
+    
+    // Create message
+    myp_ros_tutorial::IntsAndText message;
+    
+    // Load in message components
+    message.first = a;
+    message.second = b;
+    message.third = sum;
+    message.text = text.str();
+    
+    // Publish the message
+    pub.publish(message);
+    
+    // Sleep to fix loop rate
+    rate.sleep();
+    
+    // Spin once to collect subscribed messages and call callbacks for them 
+    ros::spinOnce();
+  }
+}
+```
+Let's first looks at the changes in the main function, starting with the subscriber object we create:
+
+```cpp
+  // Create a subscriber
+  ros::Subscriber sub = n.subscribe("split_me", 100, split_callback);
+```
+
+It is similar to how we create the publisher. We provide a topic name and a queue size, but we also provide a callback function called *split\_callback*. This function is what is going to be called whenever a new message is published on the "split_me" topic.
+
+The other change, is the addition of the this line at the end of our loop:
+```cpp
+    // Spin once to collect subscribed messages and call callbacks for them 
+    ros::spinOnce();
+```
+Here we are calling the *spinOnce* function, which is similar to the *spin* function we had earlier. The *spinOnce* function calls all the registered callbacks for every new message received on their respective topics.
+
+Now to examine the callback function:
+```cpp
+/**
+ * Callback function which is called everytime a message is published
+ * on the "split_me" topic. That message is passed as the argument "msg"
+ */
+void split_callback(const std_msgs::Int32::ConstPtr& msg)
+{
+```
+
+First of all, the function must be **void**, since we pass it as an argument to the *subscribe* function, which only accepts void functions as callbacks.
+
+Secondly, we must define the type of messages we expect to receive over this topic as the first and only parameter of this function. This must match the type of message that is being published over the topic or we will receive errors.
+
+It must also be a constant pointer to that message class, which is provided in the auto-generated C++ header we include. As you can see, we are expecting std::Int32 message, since we define `const std_msgs::Int32::ConstPtr& msg` as the first parameter. That is why we have also added the following line to the top of the file:
+
+```cpp
+#include "std_msgs/Int32.h"
+```
+The [std\_msgs](http://wiki.ros.org/std_msgs) package comes pre-installed with ROS, so you do not need to build any of the messages it contains, and is a handy package to use when you want to use simple message types that you can guarantee any other ROS user will also be able to use.
+
+In general, custom messages should only be created where there is not already a similar standard ROS message included in the installation. Outside of the std\_msgs package, you can find a list of other standard ROS messages [here](http://wiki.ros.org/common_msgs).
+
+The last part of this node to examine is the contents of the callback function:
+```cpp
+{
+  // Create divider to split the integer
+  int splitter = 2;
+  
+  // Split the integer stored in the message by dereferencing the data attribute
+  int part_1 = msg->data / splitter;
+  int part_2 = msg->data - part_1;
+  
+  // Print out the reuslt using ROS_INFO so that the print also gets logged
+  ROS_INFO("%d becomes %d and %d", msg->data, part_1, part_2);
+}
+```
+
+Here we define some integer to perform integer division, then we access the integer value by derefencing the "data" member of the msg object. How do we know it's called "data"? From the [std_msgs documentation](http://docs.ros.org/kinetic/api/std_msgs/html/msg/Int32.html) or from running `rosmsg show std_msgs/Int32` to out put the contents of the Int32.msg file.
+
+Finally, we print the result string, but this time using **ROS_INFO** and not printf. **ROS_INFO** not only prints to the console output, but logs this string to ROS's system log so that we can go back and debug if something goes wrong.
+
+##### Python
+Here is what the new subtractor node looks like:
+```python
+#!/usr/bin/env python
+
+import rospy
+from myp_ros_tutorial.msg import IntsAndText
+
+
+# Run our code in a loop until node is shutdown
+def addition_callback(msg):
+    
+    # Compute subtraction using the second and third integers from msg
+    result = msg.second - msg.third
+
+    # Create string explaining result
+    text = str(msg.second) + ' - ' + str(msg.third) + ' = ' + str(result)
+
+    # Load everything into the message
+    message = IntsAndText(first=msg.second, second=msg.third, third=result, text=text)
+
+    # Publish the result
+    pub.publish(message)
+
+
+# Initialize the node
+rospy.init_node('subtractor')
+
+# Create Publisher
+pub = rospy.Publisher('subtraction', IntsAndText, queue_size=100)
+
+# Create a Subscriber
+sub = rospy.Subscriber('addition', IntsAndText, addition_callback, queue_size=100)
+
+# Spin to avoid exiting
+rospy.spin()
+
+```
+We have moved the part of our code that were in our infinite while loop to the top of the file and placed it inside a function instead. But before we get into that, let's look at the additions made to the main lines of code underneath this function.
+
+There are two new lines in this part of the code, the first being where we create the Subscriber object:
+
+```python
+# Create a Subscriber
+sub = rospy.Subscriber('addition', IntsAndText, addition_callback, queue_size=100)
+```
+Again, this is very similar to the creation of the publisher. The only extra argument we pass is the handle to the callback function we define above. This function will get called in a **new thread** every time an IntsAndText message is published to 'addition', with that message as the first and only argument.
+
+The second new line is where we have put back our `rospy.spin()` from our previous tutorial:
+
+```python
+# Spin to avoid exiting
+rospy.spin()
+```
+
+As discussed, this stops our node from exiting and lets our callbacks run in the background.
+
+Now let's look at the callback we have defined:
+
+```python
+# Run our code in a loop until node is shutdown
+def addition_callback(msg):
+```
+It should have only one argument, which we have named here as "msg". This will be the message we receive.
+
+Inside the function, we now use the second and third integers from this message as our subtraction candidates, rather than simply hard-code them as we did before:
+
+```python
+    # Compute subtraction using the second and third integers from msg
+    result = msg.second - msg.third
+```
+
+The rest of the code remains almost identical, except that we replace c and d with the message attributes:
+
+```python
+    # Create string explaining result
+    text = str(msg.second) + ' - ' + str(msg.third) + ' = ' + str(result)
+
+    # Load everything into the message
+    message = IntsAndText(first=msg.second, second=msg.third, third=result, text=text)
+
+    # Publish the result
+    pub.publish(message)
+```
