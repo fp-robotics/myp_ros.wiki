@@ -7,10 +7,13 @@
 # Using Actions
 To send action goals through a GUI interface use the following command:
 ```bash
-rosrun actionlib axclient.py
+rosrun actionlib axclient.py move_joint_action myp_ros/MoveToJointReferenceAction
 ```
 
-NOTE: You will need to have wx installed, you can do so with `sudo apt-get install python-wxgtk3.0*`.
+NOTE: You will need to have wx installed, you can do so with 
+```bash
+sudo apt-get install python-wxgtk3.0*`.
+```
 
 To use actions from a node, please look at the following examples:
 ##### Python
