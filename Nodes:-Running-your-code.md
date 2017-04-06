@@ -229,7 +229,7 @@ int main(int argc, char **argv)
   // Print result
   printf("%d + %d = %d\n", a, b, sum);
 
-  # Spin to avoid exiting
+  // Spin to avoid exiting
   ros::spin();
 }
 ```
