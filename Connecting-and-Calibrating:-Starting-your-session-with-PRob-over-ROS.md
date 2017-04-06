@@ -35,9 +35,9 @@ The underscores can be any string, since when the first argument passed is "disc
 The arguments to this service are summarized in the table below:
 | Argument Name | Argument Type | Argument Options |
 | ------------- | ------------- | ---------------- |
-|robot_kind | string | 'real', 'disconnect' |
-|model | string | 'PRob2R'|
-|calibration | string | 'normal', 'skip'|
+| robot_kind    | string        | 'real', 'disconnect' |
+| model         | string        | 'PRob2R'         |
+| calibration   | string        | 'normal', 'skip' |
 
 To establish and terminate a connection from within a node, use the following snippets:
 
