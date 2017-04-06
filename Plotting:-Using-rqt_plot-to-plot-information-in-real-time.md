@@ -10,3 +10,7 @@ To open rqt_plot already plotting your desired topics, use the following format:
 export ROS_MASTER_URI=http://<PROB_IP>:11311
 rqt_plot /current/data[0] /current/data[1] /current/data[2]
 ```
+
+___
+[Previous Tutorial <<< Actions: Giving advanced commands to the PRob
+](https://github.com/fp-robotics/myp_ros/wiki/Actions:-Giving-advanced-commands-to-the-PRob)
