@@ -57,6 +57,6 @@ Once you are familiar with ROS and setup to go, these intermediate tutorials wil
 2. [Topics: Receiving information from PRob](https://github.com/fp-robotics/myp_ros/wiki/Topics:-Receiving-information-from-PRob)
 3. [Services: Giving simple commands to the PRob](https://github.com/fp-robotics/myp_ros/wiki/Services:-Giving-simple-commands-to-the-PRob)
 4. [Actions: Giving advanced commands to the PRob](https://github.com/fp-robotics/myp_ros/wiki/Actions:-Giving-advanced-commands-to-the-PRob)
-5. Plotting: Using rqt_plot to plot information in real-time
-6. Simulator: Using Gazebo to simulate the PRob
-7. Contribution: Adding to the online community
+5. [Plotting: Using rqt_plot to plot information in real-time](https://github.com/fp-robotics/myp_ros/wiki/Plotting:-Using-rqt_plot-to-plot-information-in-real-time)
+<> (6. Simulator: Using Gazebo to simulate the PRob)
+<> (7. Contribution: Adding to the online community)
