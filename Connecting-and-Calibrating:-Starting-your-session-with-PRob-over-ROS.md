@@ -33,6 +33,7 @@ rosservice call /connect disconnect _ _
 The underscores can be any string, since when the first argument passed is "disconnect" the service ignores the following two arguments.
 
 The arguments to this service are summarized in the table below:
+
 | Argument Name | Argument Type | Argument Options |
 | ------------- | ------------- | ---------------- |
 | robot_kind    | string        | 'real', 'disconnect' |
