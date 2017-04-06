@@ -94,6 +94,7 @@ sub = rospy.Subscriber('current', Current, current_callback, queue_size=100)
 
 # Spin to avoid exiting
 rospy.spin()
+```
 
 ___
 [Previous Tutorial <<< Connecting and Calibrating: Starting your session with PRob over ROS](https://github.com/fp-robotics/myp_ros/wiki/Connecting-and-Calibrating:-Starting-your-session-with-PRob-over-ROS)  
