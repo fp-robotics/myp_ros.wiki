@@ -56,3 +56,8 @@ To call a service from a node, look at the following example nodes:
 ##### Python
 * A node calling most of the services [without using many arguments.](https://github.com/fp-robotics/myp_ros/blob/master/scripts/example.py)
 * A node calling some of the services [using more argument options.](https://github.com/fp-robotics/myp_ros/blob/master/scripts/another_example.py)
+
+
+___
+[Previous Tutorial <<< Topics: Receiving information from PRob](https://github.com/fp-robotics/myp_ros/wiki/Topics:-Receiving-information-from-PRob)  
+[Next Tutorial >>> Actions: Giving advanced commands to the PRob](https://github.com/fp-robotics/myp_ros/wiki/Actions:-Giving-advanced-commands-to-the-PRob)
