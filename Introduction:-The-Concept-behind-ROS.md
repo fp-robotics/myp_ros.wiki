@@ -1,8 +1,8 @@
 # Welcome to the MyP ROS Wiki!
 # Contents
-* [What is ROS?](#new)
-* [A Simple Example](#install)
-* [Benefits](#using)
+* [What is ROS?](#what)
+* [A Simple Example](#example)
+* [Benefits](#benefits)
 
 
 <a name="what"></a>
