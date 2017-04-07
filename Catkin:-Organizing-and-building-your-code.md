@@ -1,4 +1,11 @@
+# Welcome to the MyP ROS Wiki!
+# Contents
+* [Catkin](#catkin)
+* [Worskpaces](#workspaces)
+* [Packages](#packages)
 
+<a name="catkin"></a>
+#Catkin
 ROS uses a build tool called _catkin_ to organize its files, handle dependencies and compile C++ code as well as some other formats.
 
 Using _catkin_, requires you to store your files in a particular way, otherwise your code will not compile. The reason for this is so that _catkin_ can easily find the appropriate files, compile them if need be, and then make them available to ROS to be run.
@@ -11,6 +18,8 @@ or with pip using:
 ```sh
 pip install catkin_tools
 ```
+
+<a name="workspaces"></a>
 # Workspaces
 All your code needs to be organized into what is called a _catkin workspace_. Your _catkin workspace_ is essentially the top level directory from which _catkin_ starts searching and building. You can name your workspace anything you like, and put it anywhere, however the convention is to append a "_ws" to the name. 
 
@@ -55,6 +64,7 @@ echo "source ~/catkin_ws/devel/setup.bash" > ~/.bashrc
 ```
 Now every time you open a terminal, everything you last built in your workspace will be available. In the next tutorial, we will write some code that we will need to build, so before we do so let us lastly learn where we put this.
 
+<a name="packages"></a>
 # Packages
 Your source code within your _catkin workspace_ must be organized into _packages_. A package is a collection of software which shares similar functionality and relevance. It is good practice to split your software into packages where you see parts of it that is not specific to the rest.
 
