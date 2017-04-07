@@ -1,10 +1,10 @@
 We will now learn how to run your C++ or Python code under ROS by using _nodes_.
 
 # Contents
-* [Running Code Through ROS](#running)
+* [Running Code Through ROS](#run)
 * [Using Nodes](#using)
 
-<a name="running"></a>
+<a name="run"></a>
 # Running Code Through ROS
 ### Storing and Compiling
 ##### C++
