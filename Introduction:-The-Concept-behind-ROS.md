@@ -1,4 +1,3 @@
-# Welcome to the MyP ROS Wiki!
 # Contents
 * [What is ROS?](#what)
 * [A Simple Example](#example)
