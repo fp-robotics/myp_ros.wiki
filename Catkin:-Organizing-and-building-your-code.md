@@ -1,4 +1,3 @@
-# Welcome to the MyP ROS Wiki!
 # Contents
 * [Catkin](#catkin)
 * [Worskpaces](#workspaces)
