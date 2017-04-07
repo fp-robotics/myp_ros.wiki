@@ -5,7 +5,7 @@
 * [Using myp_ros](#using)
 
 <a name="new"></a>
-## New to ROS?
+# New to ROS?
 If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob is a great tool to start learning ROS and these beginner tutorials will get you underway in no time:
 
 1. [Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)
@@ -22,7 +22,7 @@ If you are completely new to ROS, catkin and/or gazebo, do not worry! The PRob i
 
 
 <a name="install"></a>
-## Installing myp_ros
+# Installing myp_ros
 Setting up your machine to communicate with your PRob over ROS is a quick and easy process. If you have not installed ROS or set up a catkin workspace please see the [Installation](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine) and [Catkin](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code) beginner tutorials above.
 
 ### No Pre-existing Catkin Workspace
@@ -51,7 +51,7 @@ source devel/bash.setup
 If your catkin workspace is a different directory, replace `~/catkin_ws/src` with `/path/to/your/workspace/src`
 
 <a name="using"></a>
-## Using myp_ros
+# Using myp_ros
 Once you are familiar with ROS and setup to go, these intermediate tutorials will take you through the various ways you can use your PRob with ROS as well as how to contribute the new exciting things you develop to the online community:
 
 1. [Connecting and Calibrating: Starting your session with PRob over ROS](https://github.com/fp-robotics/myp_ros/wiki/Connecting-and-Calibrating:-Starting-your-session-with-PRob-over-ROS)
