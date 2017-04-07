@@ -1,9 +1,18 @@
+# Welcome to the MyP ROS Wiki!
+# Contents
+* [What is ROS?](#new)
+* [A Simple Example](#install)
+* [Benefits](#using)
+
+
+<a name="what"></a>
 # What is ROS?
 ROS stands for Robot Operating System and according to the ROS [website](http://www.ros.org/about-ros/):
 >The Robot Operating System (ROS) is a flexible framework for writing robot software. It is a collection of tools, libraries, and conventions that aim to simplify the task of creating complex and robust robot behavior across a wide variety of robotic platforms.
 
 In more simple terms, ROS is a system which runs code in a specific way designed to improve robot software development. If a robot's different parts of code are the athletes of a team, ROS is the coach. The coding languages which ROS supports are Python and C++ and these can be used together in the same system.
 
+<a name="example"></a>
 # A Simple Example
 Let us continue with the sporting analogy, where on one side we have a football team and coach, and on the other side we have a drone with some code and ROS.
 
@@ -24,6 +33,7 @@ Whilst it may cause some extra hassle for first-time ROS users, you can now easi
 ### ROS is not your mother
 At the end of the day, ROS can't make you use this nice game plan it has for you. If you want to write everything in a single block of code and run it with ROS it will work as if you were just running the native C++/Python file. This means there is some onus on developers to comply with convention, however you also then have the freedom to do un-ROS-like things when it suits you (maybe your shot from halfway will go in).
 
+<a name="benefits"></a>
 # Benefits
 ### Collaboration
 As detailed above using ROS promotes good, similarly styled, modular code that makes working in teams and experimenting much easier and efficient.
@@ -37,11 +47,6 @@ Since all the information is being passed between code in a define way, you have
 ### Open Source
 Ros has a widely ranged database of tools and functions contributed to by the open source community which can be used by any ROS user. There is no need to re-write code specific to your robot if it is already out there and working in ROS, saving you lots of time and effort. 
 
-# Tradeoffs
-### Network Security
-If you want to run ROS on multiple machines and communicate between them, you must either turn off your firewall or establish a VPN connection between said machines. This means you cannot implement stringent network security protocols at the same time.
-
-### 
 ___
 [Previous Tutorial <<< Installation: Getting ROS on your machine](https://github.com/fp-robotics/myp_ros/wiki/Installation:-Getting-ROS-on-your-machine)  
 [Next Tutorial >>> Catkin: Organizing and building your code](https://github.com/fp-robotics/myp_ros/wiki/Catkin:-Organizing-and-building-your-code)
