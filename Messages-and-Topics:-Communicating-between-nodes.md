@@ -1,3 +1,10 @@
+# Contents
+* [ROS Messages](#messages)
+* [ROS Topics](#topics)
+* [Adding Publishers to Nodes](#pubs)
+* [Adding Subscribers to Nodes](#subs)
+
+<a name="messages"></a>
 # ROS Messages
 For a more comprehensive overview of ROS messages, see the [official ROS wiki entry on messages.](http://wiki.ros.org/msg) This tutorial just extracts the most essential information from this page to get you underway quickly.
 
@@ -152,6 +159,8 @@ All you need to do is add two tags, `<build_depend>message_generation</build_dep
 
 Now simply rebuild your workspace and run `source ~/.bashrc`.
 
+
+<a name="topics"></a>
 # ROS Topics
 For a more comprehensive overview of ROS topics, see the [official ROS wiki entry on topics.](http://wiki.ros.org/Topics) This tutorial just extracts the most essential information from this page to get you underway quickly.
 
@@ -168,6 +177,8 @@ To use a quirky analogy, think of the Master as a big online shop which sells ma
 
 Before anybody has subscribed to their magazine, no deliveries are being made (in the same way that no ROS messages are being communicated yet). After somebody subscribes, the online shop passes the subscriber's address to the magazine publisher and the publisher delivers the magazine directly to the subscriber (in the same way the Master manages a direct connection). Multiple magazine subscribers receive the same magazine at the same time since the publisher can make as many magazines as deliveries they need to make.
 
+
+<a name="pubs"></a>
 # Adding Publishers to Nodes
 Now that we understand messages and topics, let's use them in our two nodes.
 
@@ -363,7 +374,8 @@ Now run both your nodes in their own terminals, as well as a roscore. In a new t
 
 To see what messages are being published, enter `rostopic echo /addition` (again the slash allows for tab-completion). You will now see the messages being published on the topic.
 
-# Adding Subscribers
+<a name="subs"></a>
+# Adding Subscribers to Nodes
 Now we are going to add subscribers to each of our nodes. In the C++, we will subscribe to a new topic, named "split_me" which we will publish to directly from the command line. In the Python node, we will subscribe to the adder's "addition" topic, forming a connection between the two nodes.
 
 ##### C++
@@ -633,3 +645,6 @@ rqt_graph
 You will see a graph showing the nodes and how they are connected with various topics. Note that your command line publisher is treated as a node.
 
 Congratulations! You have successfully set up a connected ROS system!
+
+___
+[Previous Tutorial <<< Nodes: Running your code](https://github.com/fp-robotics/myp_ros/wiki/Nodes:-Running-your-code)
